@@ -38,8 +38,9 @@ new Sunday update from the earlier event it updates.
 ## Brand Commitments
 
 The user pins a warm-newsprint broadsheet with a dominant Sunday date, maroon
-italic month, three lead illustrations and a map, two five-column illustrated
-rows, 33 briefs in three equal columns, and a red DATE CHECK footer. Use the bundled
+italic month, three lead illustrations, two five-column illustrated rows, and
+a DATE CHECK footer. The locator map and key share the lower deck with 33 briefs
+in two columns; the briefs retain named outlets and full evidence-status labels. Use the bundled
 Playfair Display, Oswald, and Inter fonts and bright editorial illustration.
 
 ## Evidence on Hand

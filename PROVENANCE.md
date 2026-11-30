@@ -5,10 +5,10 @@
 `entry.png` is a browser rendering of the HTML, CSS, JavaScript and authored
 vector scenes in `index.html` and `edition.js`. The source canvas is 2048 square;
 the shared `G:\bounties\fast-render.mjs` reduces it to 1024 square with sharp's
-Lanczos3 kernel. The final PNG is 242,852 bytes. Its SHA-256 is:
+Lanczos3 kernel. The final PNG is 259,096 bytes. Its SHA-256 is:
 
 ```text
-ee96f003f53bedf7c3184ea21ef73889f03984a39795ddded39104ffe64dd620
+a750208b91e15cc6614f16e8ff225e3ee8e71a549e0787c3c8a34715e5295f37
 ```
 
 The PNG recompression experiment preserved decoded RGB pixels; it did not
@@ -37,9 +37,10 @@ The authored projection/export script is also in `.makefun-kit/`; it renders
 278 exterior country polygons with Antarctica excluded. Water, land, and border
 colors are `#DCEBF7`, `#EFECE4`, and `#8C96A0` respectively.
 
-Map pins derive from the coordinates in `ledger.json`. Label pins use leader
-lines to their actual locations. The map explicitly identifies the orbiting
-spacecraft's country locator and the broader use of reporting origins.
+Map pins derive from the coordinates in `ledger.json`; leader lines connect
+each numbered pin to its location. The compact map and pin key are together in
+the lower locator panel, which distinguishes Earth locations from reporting
+origins and identifies the spacecraft's country locator.
 
 ## Fonts
 
@@ -65,17 +66,19 @@ death. These distinctions are not new Sunday occurrences.
 
 ## Review provenance
 
-`G:\bounties\vision-critic.py` was run for four comparative checks in this
-upgrade. The final RGB comparison returned Gemini 48/100; Groq was rate-limited
-(HTTP 429). The preceding complete comparison returned Groq 58/100 and Gemini
-48/100. Mistral had no live vision model matching make.fun's current pricing
-table. No Mistral score or passing visual gate is claimed. Full prose and
-suggestions are in `.makefun-kit/upgrade-h1-critic.log` through
-`upgrade-h3-critic.log` and `.makefun-kit/upgrade-final-critic.log`.
+`G:\bounties\vision-critic.py` made comparative calls during five measured
+design iterations. The final same-resolution check returned Groq HTTP 429 and
+Gemini 48/100; the available score remains below the visual threshold. Scores varied between
+iterations, and some machine reviews incorrectly described the visibly colored
+render as monochrome or outlined. Mistral had no live vision model matching
+make.fun's current pricing table. No passing visual gate is claimed. Complete
+reviews and suggestions are retained in `.makefun-kit/`.
 
-On 30 November 2026, two source renders and two isolated, no-network Linux
-runtime executions produced the SHA-256 above. Layout and font checks are in
-`.makefun-kit/upgrade-h3-audit.json`; runtime and adversarial checks are in
-`.makefun-kit/upgrade-stress.json`; RGB pixel equality and render hashes are in
-`.makefun-kit/upgrade-final-determinism.json`. These are local checks, not an
-official make.fun grade. This upgrade is prepared for a local commit only.
+On 30 November 2026, the source render passed the browser audit: 374 text nodes,
+no clipping or overlaps, compliant card and brief clearances, no browser errors,
+and all four used fonts loaded. Eight adversarial cases and two isolated,
+no-network Linux runtime executions pass. Detailed results are in
+`.makefun-kit/final-audit.log`, `.makefun-kit/upgrade-stress.json`,
+`.makefun-kit/final-anti-slop.json` and `.makefun-kit/final-critic.log`. These
+are local checks, not an official make.fun grade. The update is for a local
+commit only.

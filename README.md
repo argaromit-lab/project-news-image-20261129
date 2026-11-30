@@ -9,10 +9,10 @@ distinguishes reported facts, official statements and disputed claims, with a
 locator map and an explicit check against adjacent-day stories.
 
 The current image contains 46 reports across 12 region labels and 34 topical
-fields: three lead illustrations, ten smaller illustrated cards and 33 briefs.
-It is 1024×1024 and 242,852 bytes. Local runtime, rendering and layout checks
-pass; comparative visual critics have not reached the requested threshold.
-See `VALIDATION.md` for the measured results and remaining limitations.
+fields: three lead illustrations, ten smaller illustrated cards, a locator map
+and 33 credited briefs. It is 1024×1024 and 259,096 bytes. Local rendering,
+runtime and geometry checks pass; comparative visual critics remain below the
+requested threshold. See `VALIDATION.md` for measurements and limitations.
 
 ## Run it
 

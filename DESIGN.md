@@ -3,7 +3,7 @@ name: Sunday broadsheet
 description: A fixed-square, attributed world-news image on warm newsprint.
 colors:
   paper: "#F7F4EB"
-  surface: "#FFFFFF"
+  surface: "#FFFDF7"
   ink: "#141414"
   sub: "#3A3D42"
   rule: "#C5C0B4"
@@ -31,33 +31,33 @@ colors:
 typography:
   display:
     fontFamily: "Playfair, Georgia, serif"
-    fontSize: "76px"
+    fontSize: "122px"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   display-month:
     fontFamily: "PlayfairItalic, Georgia, serif"
-    fontSize: "76px"
-    fontWeight: 400
+    fontSize: "122px"
+    fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Playfair, Georgia, serif"
-    fontSize: "32px"
+    fontSize: "40px"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   headline-medium:
     fontFamily: "Playfair, Georgia, serif"
-    fontSize: "22px"
+    fontSize: "27.5px"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Inter, Arial, sans-serif"
-    fontSize: "23px"
+    fontSize: "18px"
     fontWeight: 400
-    lineHeight: 1.28
+    lineHeight: 1.4
     letterSpacing: "-0.01em"
   body-lead:
     fontFamily: "Inter, Arial, sans-serif"
@@ -76,7 +76,7 @@ typography:
     lineHeight: 1.3
   fact-value:
     fontFamily: "Oswald, Arial, sans-serif"
-    fontSize: "31px"
+    fontSize: "40px"
     fontWeight: 700
     lineHeight: 1.16
   metric:
@@ -127,27 +127,27 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "{spacing.lead-inset}"
-    height: "494px"
+    height: "552px"
   medium-report:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "8px 11px"
-    height: "251px"
+    height: "237.25px"
   brief-report:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    height: "40px"
+    height: "24.5px"
   chronology-rail:
     backgroundColor: "{colors.utc-rail}"
     textColor: "{colors.white}"
     padding: "0 15px"
-    height: "39px"
+    height: "27px"
   date-check:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
-    height: "166px"
+    height: "128px"
 ---
 
 # Design System: Sunday broadsheet
@@ -243,15 +243,15 @@ within the full date, as the user requested.
 - **Display** (`display`): the full date, kept on one line; the month uses
   `display-month` and explicit italic styling.
 - **Headline** (`headline`): lead-report titles, with a two-line minimum block
-  (90px). Medium-report titles use `headline-medium` and a minimum block (65px).
+  (88px). Medium-report titles use `headline-medium` and a minimum block (60.5px).
 - **Body** (`body`): the lower-deck brief copy. Lead facts and impact lines use
   `body-lead`; medium key facts are smaller (15px / 1.35).
 - **Label** (`label`): full-size solid status labels. Medium labels shrink
-  (12px / 1.3); lower-deck status letters shrink further (11px / 1.35).
+  (12px / 1.3); lower-deck full status labels use 11px type.
 - **Source** (`source`): lead attributions; medium attributions use a smaller
   size (12px / 1.3). Outlet names are bold within the source line.
 - **Fact Value** (`fact-value`): the six masthead figures. Their explanatory
-  labels use Inter (16px / 1.35).
+  labels use Inter (15px / 1.3).
 - **Metric** (`metric`): oversized SVG lead-scene figures, placed on a light
   rectangular shelf. This role is SVG text, without a CSS line-height rule.
 
@@ -263,7 +263,7 @@ copy, source lines, the dek, and several metadata rows currently use
 **The Three Families Rule.** Preserve Playfair for the date and report
 headlines, Oswald for display figures and compact section labels, and Inter for
 explanatory text and attribution. The dek is italic Playfair in maroon; the
-headline roles use a compact 1.12 line-height and -0.01em tracking.
+  headline roles use compact line-height and negative tracking.
 
 ## Layout
 
@@ -272,27 +272,22 @@ The source canvas is fixed (2048 × 2048px), exported to a square image
 refer to the source canvas. The export halves their pixel dimensions; it does
 not reflow the composition. There are no responsive breakpoints.
 
-The main container uses top, horizontal, and bottom padding (28px, 32px, 30px),
-with a repeated section gap (`section-gap`). The user-pinned sequence is:
+The main container uses 24px vertical and 28px horizontal padding, with a 10px
+section gap. The implemented sequence is:
 
-1. A masthead block (294px high) containing the full date, one-line dek, six
-   equal-width fact boxes in a strip (72px high), a text region strip (24px
-   high), and the UTC chronology rail.
-2. A four-track lead row (494px high): three equal reports and a locator map
-   with 1.12× their track width. The gutters match the section gap.
-3. Ten medium reports in five columns and two rows (518px total; each row
-   251px), with the same gutters.
-4. A full-width lower deck (450px high) with a heading and three equal brief
-   columns. Each column contains ten rows (41px each); column gaps use
-   `brief-gap`.
-5. A DATE CHECK footer (166px high), split into a label column (151px wide)
-   and the exclusions, epistemic legend, and tally.
+1. A masthead block (330px high) containing the full date, one-line dek, six
+   equal-width fact boxes (72px), twelve region labels, and the UTC rail.
+2. Three equal lead reports in one row (552px high), with 14px gutters.
+3. Ten medium reports in five columns and two rows (484.5px total; 237.25px
+   each), with 14px column and 10px row gutters.
+4. A lower deck (465.5px high) with a heading, a map and its thirteen-place key
+   at left, and 33 credited briefs in two columns of 17 and 16 at right.
+5. A DATE CHECK footer (128px high), split into a label column and the
+   exclusions, epistemic legend, and tally.
 
-Lead reports use `lead-inset`; medium reports use `inset`, meeting the user's
-minimum card inset. Lead art is a fixed band (218px high); medium art is a
-shorter band (96px high). Medium metadata sits in its own row above the
-illustration. The region strip is plain
-text in the final code, rather than interactive pills.
+Lead and medium reports use 12px insets. Lead art is a fixed 272.5px band;
+medium art is a 77px band. Medium metadata follows the illustration. The region
+strip is plain text, not interactive controls.
 
 The date, lead scenes, and large figures establish the intended thumbnail
 hierarchy. The dense briefs require the full image; geometric bounds alone do
@@ -328,14 +323,14 @@ they do not add interactions or freeze the edition's news claims.
 ### Masthead and fact summaries
 
 A full-width newspaper date leads the image. The month is italic maroon; the
-remaining date is dark Playfair. Six equal fact cells use condensed maroon
+remaining date is dark Playfair. Six equal fact cells use condensed ink-colored
 values above short Inter attribution lines. Hairline vertical dividers stop
 after the fifth cell. Each fact cell uses the padding in `fact-summary`.
 
 ### Chronology rail
 
 A flat dark strip (`chronology-rail`) pairs an Oswald title with compact Inter
-update text and gold times. Its title in this edition is “SUNDAY IN UTC.”
+update text and gold times. Its title in this edition is “THE DAY IN UTC.”
 Times describe the attribution already supplied by the edition; the visual
 pattern does not establish an exact event timestamp.
 
@@ -343,27 +338,25 @@ pattern does not establish an exact event timestamp.
 
 Four solid rectangular label variants use white uppercase text: OFFICIAL,
 CONFIRMED, REPORTED, and CLAIM. Lead labels use the frontmatter dimensions;
-medium labels use compact padding (3px 5px). Briefs use single-letter forms
-(O, C, R, K) with a minimum width (17px), explained by the lower-deck heading
-and footer legend. These are labels, not filters or controls.
+medium labels use compact padding (3px 5px). Briefs use full status words in
+solid color tags. These are labels, not filters or controls.
 
 ### Lead and medium reports
 
-Both report sizes share a clean white ground, crisp border, sharp corners, a numbered
-place label, a solid epistemic label, a drawn SVG scene, a Playfair headline,
-and a bottom source line. The lead adds a fact, a small maroon “WHY IT MATTERS”
-label (13px / 1.4), and an impact line. The medium report has one smaller key
-fact. Medium reports add a second concise context line from the verified
-editorial ledger. Source rows use available vertical space to sit at the card
-bottom. The white surface and warm-paper grid remain distinct at export size.
+Both report sizes share a warm-white ground, crisp border, numbered place label,
+solid epistemic label, drawn SVG scene, Playfair headline and source line. Leads
+add a dark fact banner, a concise fact and a context line. Medium reports use a
+single concise key fact. Source rows sit at the bottom of each card. The warm
+surface and paper grid remain distinct at export size.
 
 ### Geographic locator
 
-The fourth lead-row cell contains a Playfair heading, an illustrated-report
-range, a sky-ground world map (222px high), a three-column key, and a location
-qualification note. The code places the Natural Earth country polygons in
-`world-coastline.svg` beneath projected markers: thirteen numbered red pins use
-white outlines and leader lines, and thirty smaller red dots represent briefs.
+The lower deck's left panel contains a Playfair heading, an illustrated-report
+range, a sky-ground world map (224px high), a single-column key beside the map,
+and a location qualification note. The code places the Natural Earth polygons
+in `world-coastline.svg` beneath projected markers: thirteen numbered red pins
+use white outlines and leader lines, and thirty-three smaller red dots represent
+briefs.
 Country borders use `map-line`; the equirectangular coordinate transform is
 shared by marker placement and the map. Reporting and research origins remain
 explicitly distinguished from literal event locations; the orbit story's pin
@@ -371,11 +364,11 @@ marks China, not the spacecraft's position.
 
 ### Brief rows
 
-A compact single-line row (`brief-report`) combines an Oswald number, 23px Inter
-copy at 1.28 line-height, a dark-gray outlet name, and a solid status letter
-aligned to the right with a 12px clear margin. Fine horizontal rules separate
-rows. Column dividers appear after the first two columns. A browser geometry
-audit verifies all thirty rows stay inside their column without collisions.
+A compact single-line row (`brief-report`) combines an Oswald number, 18px Inter
+copy at 1.4 line-height, a dark-gray outlet name, and a solid full-word status
+tag aligned to the right. Alternating light row fills and fine rules aid
+tracking. The two columns contain 17 and 16 reports. A browser geometry audit
+verifies every row stays inside its column without collisions.
 
 ### DATE CHECK footer
 
