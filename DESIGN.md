@@ -2,9 +2,11 @@
 name: Sunday broadsheet
 description: A fixed-square, attributed world-news image on warm newsprint.
 colors:
-  paper: "#F7F3EB"
-  ink: "#161616"
-  rule: "#C8C0B0"
+  paper: "#F7F4EB"
+  surface: "#FFFFFF"
+  ink: "#141414"
+  sub: "#3A3D42"
+  rule: "#C5C0B4"
   maroon: "#8E2424"
   blue: "#1D4ED8"
   red: "#B91C1C"
@@ -15,43 +17,48 @@ colors:
   daylight-leaf: "#E6F4EA"
   utc-rail: "#203847"
   utc-highlight: "#FFE4A3"
-  source-muted: "#4F493E"
+  source-muted: "#3E4247"
   brief-rule: "#DED7C9"
-  official: "#145A32"
-  confirmed: "#1B4F72"
-  claim: "#6E3B1E"
+  official: "#1B4F72"
+  confirmed: "#1E6B38"
+  reported: "#B84A00"
+  claim: "#8E2424"
+  map-water: "#DCEBF7"
+  map-land: "#EFECE4"
+  map-line: "#8C96A0"
+  map-pin: "#B81D1D"
   white: "#FFFFFF"
 typography:
   display:
     fontFamily: "Playfair, Georgia, serif"
     fontSize: "76px"
     fontWeight: 700
-    lineHeight: 1.4
-    letterSpacing: "-0.025em"
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   display-month:
     fontFamily: "PlayfairItalic, Georgia, serif"
     fontSize: "76px"
     fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "-0.025em"
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   headline:
     fontFamily: "Playfair, Georgia, serif"
     fontSize: "32px"
     fontWeight: 700
-    lineHeight: 1.4
-    letterSpacing: "-0.015em"
+    lineHeight: 1.12
+    letterSpacing: "-0.01em"
   headline-medium:
     fontFamily: "Playfair, Georgia, serif"
-    fontSize: "23px"
+    fontSize: "22px"
     fontWeight: 700
-    lineHeight: 1.4
+    lineHeight: 1.12
     letterSpacing: "-0.01em"
   body:
     fontFamily: "Inter, Arial, sans-serif"
-    fontSize: "20px"
+    fontSize: "23px"
     fontWeight: 400
-    lineHeight: 1.35
-    letterSpacing: "-0.015em"
+    lineHeight: 1.28
+    letterSpacing: "-0.01em"
   body-lead:
     fontFamily: "Inter, Arial, sans-serif"
     fontSize: "20px"
@@ -99,7 +106,7 @@ components:
     rounded: "{rounded.square}"
     padding: "4px 7px 3px"
   badge-reported:
-    backgroundColor: "{colors.maroon}"
+    backgroundColor: "{colors.reported}"
     textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.square}"
@@ -111,26 +118,26 @@ components:
     rounded: "{rounded.square}"
     padding: "4px 7px 3px"
   fact-summary:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "5px 16px 7px"
   lead-report:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
     padding: "{spacing.lead-inset}"
     height: "494px"
   medium-report:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.square}"
-    padding: "{spacing.inset}"
+    padding: "8px 11px"
     height: "251px"
   brief-report:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    height: "41px"
+    height: "40px"
   chronology-rail:
     backgroundColor: "{colors.utc-rail}"
     textColor: "{colors.white}"
@@ -255,7 +262,8 @@ copy, source lines, the dek, and several metadata rows currently use
 
 **The Three Families Rule.** Preserve Playfair for the date and report
 headlines, Oswald for display figures and compact section labels, and Inter for
-explanatory text and attribution.
+explanatory text and attribution. The dek is italic Playfair in maroon; the
+headline roles use a compact 1.12 line-height and -0.01em tracking.
 
 ## Layout
 
@@ -270,8 +278,8 @@ with a repeated section gap (`section-gap`). The user-pinned sequence is:
 1. A masthead block (294px high) containing the full date, one-line dek, six
    equal-width fact boxes in a strip (72px high), a text region strip (24px
    high), and the UTC chronology rail.
-2. A four-column lead row (494px high): three equally weighted reports and a
-   locator map. The gutters match the section gap.
+2. A four-track lead row (494px high): three equal reports and a locator map
+   with 1.12× their track width. The gutters match the section gap.
 3. Ten medium reports in five columns and two rows (518px total; each row
    251px), with the same gutters.
 4. A full-width lower deck (450px high) with a heading and three equal brief
@@ -282,8 +290,8 @@ with a repeated section gap (`section-gap`). The user-pinned sequence is:
 
 Lead reports use `lead-inset`; medium reports use `inset`, meeting the user's
 minimum card inset. Lead art is a fixed band (218px high); medium art is a
-shorter band (115px high). Medium metadata sits over the illustration at a
-fixed inset (17px from the card's top and sides). The region strip is plain
+shorter band (96px high). Medium metadata sits in its own row above the
+illustration. The region strip is plain
 text in the final code, rather than interactive pills.
 
 The date, lead scenes, and large figures establish the intended thumbnail
@@ -305,7 +313,7 @@ belongs to the drawing rather than an elevated interface card.
 
 The document uses square corners (`square`), rectangular image bands, solid
 rectangular status labels, and straight newspaper rules. Report and image
-frames use hairline borders (1px). Stronger ink rules mark the masthead (5px),
+frames use crisp 1.5px borders in `rule`. Stronger ink rules mark the masthead (5px),
 fact strip (2px), and lower deck (3px); the DATE CHECK frame uses maroon (2px).
 Circular map pins and dots are geographic markers. Drawn people, scenery, and
 other scene geometry remain illustration-specific, not UI component shapes.
@@ -341,31 +349,33 @@ and footer legend. These are labels, not filters or controls.
 
 ### Lead and medium reports
 
-Both report sizes share a paper ground, fine border, sharp corners, a numbered
+Both report sizes share a clean white ground, crisp border, sharp corners, a numbered
 place label, a solid epistemic label, a drawn SVG scene, a Playfair headline,
 and a bottom source line. The lead adds a fact, a small maroon “WHY IT MATTERS”
 label (13px / 1.4), and an impact line. The medium report has one smaller key
-fact. Source rows use available vertical space to sit at the card bottom.
-The paper-colored hairline frames are a pinned visual choice.
+fact. Medium reports add a second concise context line from the verified
+editorial ledger. Source rows use available vertical space to sit at the card
+bottom. The white surface and warm-paper grid remain distinct at export size.
 
 ### Geographic locator
 
 The fourth lead-row cell contains a Playfair heading, an illustrated-report
-range, a sky-ground world map (219px high), a three-column key, and a location
-qualification note. The code places `world-coastline.svg` beneath projected
-markers: thirteen numbered maroon circles use leader lines, and thirty smaller
-maroon dots represent briefs. The equirectangular coordinate transform is
+range, a sky-ground world map (222px high), a three-column key, and a location
+qualification note. The code places the Natural Earth country polygons in
+`world-coastline.svg` beneath projected markers: thirteen numbered red pins use
+white outlines and leader lines, and thirty smaller red dots represent briefs.
+Country borders use `map-line`; the equirectangular coordinate transform is
 shared by marker placement and the map. Reporting and research origins remain
 explicitly distinguished from literal event locations; the orbit story's pin
 marks China, not the spacecraft's position.
 
 ### Brief rows
 
-A compact single-line row (`brief-report`) combines an Oswald number, Inter
-copy, a smaller muted outlet name, and a solid status letter aligned to the
-right. Fine horizontal rules separate rows. Column dividers appear after the
-first two columns. This fixed density records the implementation, not a
-guarantee that every later wording change will fit.
+A compact single-line row (`brief-report`) combines an Oswald number, 23px Inter
+copy at 1.28 line-height, a dark-gray outlet name, and a solid status letter
+aligned to the right with a 12px clear margin. Fine horizontal rules separate
+rows. Column dividers appear after the first two columns. A browser geometry
+audit verifies all thirty rows stay inside their column without collisions.
 
 ### DATE CHECK footer
 

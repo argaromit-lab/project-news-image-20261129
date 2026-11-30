@@ -1,8 +1,8 @@
-# project-meridian-press
+# Sunday 29 November 2026: World News
 
 [![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![rank](https://make.fun/badge/news-image-20261129/argaromit-lab/project-meridian-press/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
-[![reward](https://make.fun/badge/news-image-20261129/argaromit-lab/project-meridian-press/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/argaromit-lab/project-news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/argaromit-lab/project-news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
 A dated, attributed visual digest of Sunday 29 November 2026. The broadsheet
 distinguishes reported facts, official statements and disputed claims, with a
@@ -24,6 +24,8 @@ network, third-party package or font at submission runtime.
 `ledger.json` records the editorial evidence, UTC publication times where
 available, date intervals where an outlet exposes no time, and adjacent-day
 exclusions. Publication time is not silently presented as an event time.
+`world-coastline.svg` uses Natural Earth public-domain country polygons for the
+locator map; the source and projection are documented in `PROVENANCE.md`.
 
 `index.html` is the authored 2048×2048 source composition. Its five bundled
 font files come from the user's shared font library. With the shared render
@@ -36,8 +38,8 @@ node G:\bounties\fast-render.mjs index.html entry.png infographic
 The development compression pass uses the shared sharp installation. Raw
 news-source captures, critic responses, build variants and audit logs live in
 the ignored `.makefun-kit/` directory. `PROVENANCE.md` describes the rendered
-image and font inputs. The deliverable source is authored in this session;
-competitor images are comparison references outside the repository.
+image, map, and font inputs. Competitor images are comparison references outside
+the repository.
 
 On this Windows host, the helper's ESM imports do not find global packages
 without a resolution bridge. `node render.mjs` invokes that same helper with

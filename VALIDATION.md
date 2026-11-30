@@ -1,9 +1,40 @@
-# Local checkpoint: critic gate not passed
+# Current local refinement: critic threshold not met
 
-This is a local candidate, not a submitted or officially ranked entry. The
-user's stop gate forbids pushing or submitting before a later exact
-`lanjut submit`. Four bounded visual passes have been completed; the best
-candidate is retained even though the requested critic threshold was missed.
+The build is saved in `G:\bounties\project-news-image-20261129`. The user
+authorized submission with `lanjut submit` on 30 November 2026. The verification
+below describes the candidate prepared for that submission; earlier checkpoint
+notes remain historical.
+
+- Preserved 43 reports, the three lead cards, 10 medium cards, 30 lower briefs,
+  and the DATE CHECK footer. Medium cards now have separate metadata and art,
+  plus a second context line.
+- Updated the page to warm newsprint, white cards, charcoal copy, solid status
+  colors, a Natural Earth country-border map, and larger red pins.
+- Briefs use 21px Inter at 1.28 line-height; the Swiss marriage-tax row is
+  shortened and keeps a 12px badge margin. The Shenzhou time reads `15:42 UTC`.
+- Browser geometry audit: 0 failures across all 30 briefs, 10 medium cards, and
+  3 lead cards. All font checks pass; map pins/dots and both spaced map labels
+  are verified.
+- Final PNG: 1024 × 1024, 223,411 bytes (<350,000). A fresh source render and
+  two `main.py` runs match the current image at SHA-256
+  `e3e709df97be6b43bb71b2c28d7400842512ed1e7062be64f8380c41a2b5d4d8`.
+  Every PNG chunk checksum is valid. The submission-time check is saved in
+  `.makefun-kit/submit-runtime-check.json`.
+- Anti-slop: PASS, severity 0, with two advisory groups (uppercase fact metrics
+  and the requested Inter family).
+
+Four final comparative critic passes did not reach the requested >90 score.
+The final results were Groq 12/100 and Gemini 82/100; Mistral had no live
+officially priced vision model. Groq repeatedly described a black terminal,
+contradicting the rendered cream/white artifact. Gemini's remaining concerns
+include density and map scale. These local critiques are not official grading.
+
+At 300px the whole page remains scannable, but the complete lower-deck briefs
+are intended to be read at full image size. The ledger is not an independent
+fact check; the Brazil skiing report occurred in Colorado, and some Sunday
+reports describe earlier events.
+
+## Earlier checkpoint details (historical; superseded below)
 
 ## Contract and structural checks
 

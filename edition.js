@@ -6,16 +6,16 @@ window.EDITION = {
     {id:3,place:'Myanmar',status:'CLAIM',source:'AP',time:'16:13 UTC',scene:'school',metric:'70+ KILLED',title:'Myanmar airstrike\ntoll tops 70',fact:'Opposition reports 70+; junta disputes toll.',impact:'Wedding, homes and schools were hit.'}
   ],
   cards: [
-    {id:4,place:'Taiwan',status:'CONFIRMED',source:'AP',time:'12:02',scene:'nuclear',title:'Taiwan reopens the\nnuclear question',fact:'Phase-out rejected; restarts still conditional.'},
-    {id:5,place:'Oil / OPEC+',status:'REPORTED',source:'AP',time:'21:09',scene:'oil',title:'OPEC+ leaves 2027\noutput targets unclear',fact:'Major producers disclose no new targets.'},
-    {id:6,place:'Ukraine',status:'OFFICIAL',source:'AP',time:'16:24',scene:'city',title:'Five killed across\nUkraine, officials say',fact:'Homes and energy infrastructure exposed.'},
-    {id:7,place:'Switzerland',status:'CONFIRMED',source:'SWI swissinfo.ch',time:'17:47',scene:'swiss',title:'Swiss vote to ease\narms export rules',fact:'54.3% say yes; Ukraine remains excluded.'},
-    {id:8,place:'Greece',status:'OFFICIAL',source:'Reuters',time:'21:05',scene:'boat',title:'Crete struggles to\nshelter new arrivals',fact:'245 rescued Sunday; reception sites stretched.'},
-    {id:9,place:'Pakistan / Saudi Arabia',status:'OFFICIAL',source:'AP',time:'19:05',scene:'defence',title:'Pakistan pledges troops\nto defend Saudi Arabia',fact:'Size and timing of deployment undisclosed.'},
-    {id:10,place:'Bangladesh',status:'REPORTED',source:'AP',time:'18:13',scene:'crowd',title:'Political clashes\nleave two dead',fact:'Hasina and ruling-party supporters clash.'},
-    {id:11,place:'New Zealand',status:'OFFICIAL',source:'Reuters',time:'06:25',scene:'talks',title:'Luxon seeks a new\ncoalition partner',fact:'Talks with the seven-seat Opportunity Party.'},
-    {id:12,place:'China / Pakistan',status:'OFFICIAL',source:'Reuters / Xinhua',time:'15:42 event',scene:'space',title:'Shenzhou-23 begins\nits journey home',fact:'Three crew undock, including Pakistan’s Ali.'},
-    {id:13,place:'Italy / Tennis',status:'REPORTED',source:'Today News Brief',time:'22:16',scene:'tennis',title:'Italy wins fourth\nstraight Davis Cup',fact:'Spain beaten 2–1; doubles settle the final.'}
+    {id:4,place:'Taiwan',status:'CONFIRMED',source:'AP',time:'12:02',scene:'nuclear',title:'Taiwan reopens the\nnuclear question',fact:'Phase-out rejected; restarts still conditional.',why:'Power security matters to the chip industry.'},
+    {id:5,place:'Oil / OPEC+',status:'REPORTED',source:'AP',time:'21:09',scene:'oil',title:'OPEC+ leaves 2027\noutput targets unclear',fact:'Major producers disclose no new targets.',why:'Oil supply planning stays uncertain.'},
+    {id:6,place:'Ukraine',status:'OFFICIAL',source:'AP',time:'16:24',scene:'city',title:'Five killed across\nUkraine, officials say',fact:'Officials report five dead across Ukraine.',why:'Homes and energy infrastructure remain exposed.'},
+    {id:7,place:'Switzerland',status:'CONFIRMED',source:'SWI swissinfo.ch',time:'17:47',scene:'swiss',title:'Swiss vote to ease\narms export rules',fact:'54.3% say yes; Ukraine remains excluded.',why:'Defence firms gain access to partner markets.'},
+    {id:8,place:'Greece',status:'OFFICIAL',source:'Reuters',time:'21:05',scene:'boat',title:'Crete struggles to\nshelter new arrivals',fact:'245 rescued Sunday; reception sites stretched.',why:'The Libya–Crete route tests asylum capacity.'},
+    {id:9,place:'Pakistan / Saudi Arabia',status:'OFFICIAL',source:'AP',time:'19:05',scene:'defence',title:'Pakistan pledges troops\nto defend Saudi Arabia',fact:'Size and timing of deployment undisclosed.',why:'A regional defence pact enters practice.'},
+    {id:10,place:'Bangladesh',status:'REPORTED',source:'AP',time:'18:13',scene:'crowd',title:'Political clashes\nleave two dead',fact:'Hasina and ruling-party supporters clash.',why:'Violence deepens the political divide.'},
+    {id:11,place:'New Zealand',status:'OFFICIAL',source:'Reuters',time:'06:25',scene:'talks',title:'Luxon seeks a new\ncoalition partner',fact:'Talks with the seven-seat Opportunity Party.',why:'Government formation remains unresolved.'},
+    {id:12,place:'China / Pakistan',status:'OFFICIAL',source:'Reuters / Xinhua',time:'15:42 UTC',scene:'space',title:'Shenzhou-23 begins\nits journey home',fact:'Three crew undock, including Pakistan’s Ali.',why:'A joint space mission reaches its return phase.'},
+    {id:13,place:'Italy / Tennis',status:'REPORTED',source:'Today News Brief',time:'22:16',scene:'tennis',title:'Italy wins fourth\nstraight Davis Cup',fact:'Spain beaten 2–1; doubles settle the final.',why:'Musetti and Vavassori seal the doubles decider.'}
   ],
   briefs: [
     [14,'Israel unity talks fail; coalition stalled','AP','REPORTED'],
@@ -35,7 +35,7 @@ window.EDITION = {
     [28,'France’s late try beats SA 40–34 for title','AP','CONFIRMED'],
     [29,'NZ lead by 243; Jurel’s 88 limits damage','AP','CONFIRMED'],
     [30,'Swiss reject pension VAT; CHF4.3bn gap','SWI','CONFIRMED'],
-    [31,'Swiss reject marriage-tax plan; 58.9% no','SWI','CONFIRMED'],
+    [31,'Marriage-tax plan: 58.9% vote no','SWI','CONFIRMED'],
     [32,'Swiss 59.8% curb noisy private fireworks','SWI','CONFIRMED'],
     [33,'US holiday travel: wind and rain delays','AP','REPORTED'],
     [34,'Sara Duterte to testify Friday, lawyer says','Reuters','REPORTED'],

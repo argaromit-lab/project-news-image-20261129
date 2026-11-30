@@ -5,10 +5,10 @@
 `entry.png` is a browser rendering of the HTML, CSS, JavaScript and authored
 vector scenes in `index.html` and `edition.js`. The source canvas is 2048 square;
 the shared `G:\bounties\fast-render.mjs` reduces it to 1024 square with sharp's
-Lanczos3 kernel. The final PNG is 221,576 bytes. Its SHA-256 is:
+Lanczos3 kernel. The final PNG is 223,411 bytes. Its SHA-256 is:
 
 ```text
-d8885255c95e64e1960450271f8ed7e325413a4ef888a543bf33387559f1c986
+e3e709df97be6b43bb71b2c28d7400842512ed1e7062be64f8380c41a2b5d4d8
 ```
 
 The compression experiment preserved decoded RGB pixels. This is a rendered
@@ -17,22 +17,23 @@ image model. No competitor pixels or artwork appear in the deliverable.
 
 The public dev top-three images were downloaded solely as external references
 to `G:\kits\news-image-20261129-samples\`; they are not committed. The top-one
-PNG used for local comparison is `G:\kits\news-image-20261129-top1.png`.
+PNG used for local comparison is `G:\kits\news-image-20261129-samples\top1.png`.
 
 ## Geography
 
-The coastline asset `world-coastline.svg` is generated from Natural Earth's
-public-domain 1:110 million land dataset, obtained from:
+The country layer in `world-coastline.svg` is generated from Natural Earth's
+public-domain 1:110 million admin-0 countries dataset, obtained from:
 
 ```text
-https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson
+https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson
 ```
 
-The downloaded data remain outside the repository. Its SHA-256 is
-`9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9`.
-The authored projection/export script is retained in the ignored local audit
-directory. It renders 119 polygons and 4,427 vertices. Antarctica is excluded
-from this inhabited-world locator; political boundaries are not drawn.
+The downloaded GeoJSON is kept in the ignored `.makefun-kit/` directory and is
+not embedded in the entry image. Its SHA-256 is
+`6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f`.
+The authored projection/export script is also in `.makefun-kit/`; it renders
+278 exterior country polygons with Antarctica excluded. Water, land, and border
+colors are `#DCEBF7`, `#EFECE4`, and `#8C96A0` respectively.
 
 Map pins derive from the coordinates in `ledger.json`. Label pins use leader
 lines to their actual locations. The map explicitly identifies the orbiting
@@ -60,13 +61,15 @@ death. These distinctions are not new Sunday occurrences.
 
 ## Review provenance
 
-`G:\bounties\vision-critic.py` was run for four bounded visual passes. The
-first critic received the palette PNG directly; later passes used RGB PNGs
-with identical decoded pixels to avoid possible decoder ambiguity. Every
-score and unsuccessful provider attempt is preserved locally. RGB conversion
-did not justify discarding the unfavorable first score.
+`G:\bounties\vision-critic.py` was run for four comparative passes during this
+local refinement. Groq returned 12/100 on all four, with repeated descriptions
+of a black terminal UI that do not match the rendered cream-and-white image.
+Gemini returned 54, 85, 85, and 82/100. The requested >90 threshold was not
+reached. Mistral had no currently priced live vision model, so no score is
+claimed. Full results are preserved in `.makefun-kit/vision-critic-final.log`.
 
-Mistral's live vision catalogue had no intersection with make.fun's current
-priced-model patterns. Separate requests to the officially priced
-`mistral-large-4` and `mistral-large-2512` IDs both returned HTTP 403. No
-unpriced Mistral model was called, and no Mistral score is claimed.
+At the refinement checkpoint, the candidate had not been committed, pushed,
+or submitted. On 30 November 2026, a fresh source render and two `main.py` runs
+were verified byte-identical to the current `entry.png` at the SHA-256 above.
+Layout, font, palette, and row-bound checks are recorded in the ignored
+`.makefun-kit/layout-audit.json`.
