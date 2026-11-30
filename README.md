@@ -8,6 +8,12 @@ A dated, attributed visual digest of Sunday 29 November 2026. The broadsheet
 distinguishes reported facts, official statements and disputed claims, with a
 locator map and an explicit check against adjacent-day stories.
 
+The current image contains 46 reports across 12 region labels and 34 topical
+fields: three lead illustrations, ten smaller illustrated cards and 33 briefs.
+It is 1024×1024 and 242,852 bytes. Local runtime, rendering and layout checks
+pass; comparative visual critics have not reached the requested threshold.
+See `VALIDATION.md` for the measured results and remaining limitations.
+
 ## Run it
 
 ```sh
@@ -27,22 +33,24 @@ exclusions. Publication time is not silently presented as an event time.
 `world-coastline.svg` uses Natural Earth public-domain country polygons for the
 locator map; the source and projection are documented in `PROVENANCE.md`.
 
-`index.html` is the authored 2048×2048 source composition. Its five bundled
-font files come from the user's shared font library. With the shared render
-tools already installed, the requested render command is:
+`index.html` is the authored 2048×2048 source composition. The bundled font
+files come from the user's shared font library. With the shared render tools
+already installed, reproduce the final artifact with:
 
 ```sh
-node G:\bounties\fast-render.mjs index.html entry.png infographic
+node render.mjs
 ```
 
-The development compression pass uses the shared sharp installation. Raw
+The shared helper performs the Lanczos3 reduction; the wrapper repeats the
+256-color PNG export and keeps a smaller lossless recompression only when its
+decoded pixels are identical. Raw
 news-source captures, critic responses, build variants and audit logs live in
 the ignored `.makefun-kit/` directory. `PROVENANCE.md` describes the rendered
 image, map, and font inputs. Competitor images are comparison references outside
 the repository.
 
-On this Windows host, the helper's ESM imports do not find global packages
-without a resolution bridge. `node render.mjs` invokes that same helper with
+On this Windows host, the helper's ESM imports use a resolution bridge.
+`node render.mjs` invokes `G:\bounties\fast-render.mjs` with
 `global-modules.mjs` and repeats the final PNG export. It uses the existing
 `NODE_PATH` installation; it installs nothing. Set `MAKEFUN_RENDER_HELPER` if
 the helper is located elsewhere.

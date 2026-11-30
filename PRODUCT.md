@@ -28,7 +28,9 @@ composition is 2048 by 2048 pixels, reduced with Lanczos3.
 
 ## Capabilities and Constraints
 
-Use a verified, deduplicated 42–44-story ledger. Include source outlets, explicit
+The current upgrade contains 46 deduplicated reports from a requested target
+of 48. Two rolling-update sections were omitted because their individual
+Sunday UTC publication times could not be established. Include source outlets, explicit
 epistemic statuses, a UTC chronology, a locator map, and adjacent-day exclusions.
 Do not invent exact event times where a source gives only a date. Distinguish a
 new Sunday update from the earlier event it updates.
@@ -37,7 +39,7 @@ new Sunday update from the earlier event it updates.
 
 The user pins a warm-newsprint broadsheet with a dominant Sunday date, maroon
 italic month, three lead illustrations and a map, two five-column illustrated
-rows, thirty three-column briefs, and a red DATE CHECK footer. Use the bundled
+rows, 33 briefs in three equal columns, and a red DATE CHECK footer. Use the bundled
 Playfair Display, Oswald, and Inter fonts and bright editorial illustration.
 
 ## Evidence on Hand
